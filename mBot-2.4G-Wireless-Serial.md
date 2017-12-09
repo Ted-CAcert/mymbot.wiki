@@ -10,7 +10,7 @@ The device uses VID 0416 and PID ffff, the manufacturer string reported is "Mems
 
 It is quite easy to communicate with the mBot's serial interface by using the [HIDAPI library](http://www.signal11.us/oss/hidapi/). I used the HIDRAW backend, but I don't see a reason why any other backend should not work.
 
-The sample program on the HIDAPI webpage works with the mBot id you replace the VID and PID, it sends some (quite senseless) data to the mBot, and reads back the most recent (?) data the mBot wrote to its serial interface. Of course you'll need some programm running on the mBot to tell you what's happening on the serial interface...
+The sample program on the HIDAPI webpage works with the mBot if you replace the VID and PID, it sends some (quite senseless) data to the mBot, and reads back the most recent (?) data the mBot wrote to its serial interface. Of course you'll need some programm running on the mBot to tell you what's happening on the serial interface...
 
 The command to compile the sample program on my pi was 
 
