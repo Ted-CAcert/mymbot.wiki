@@ -24,12 +24,22 @@ Dumping the strings for manufacturer, product and serial is interesting but carr
 
 The lines sending and reading a feature report do nothing really useful, probably the RF UART does not support such frames.
 
+### Writing data
+
 The real interesting part starts with calling the `hid_write` function. To write useful data to the mBot the block passed to `hid_write` has to start with a 0x00 byte followed by a byte specifying the number of payload bytes to be transferred.
 
 So, if you want to send the three characters "ABC" to the mBots serial interface, the call should look something like this:
 
 `unsigned char buf = { 0x00, 0x03, 0x41, 0x42, 0x43 };`
 `res = hid_write(handle, buf, 5);`
+
+### Reading data
+
+The most simple was to receive data sent by the mBot is to poll for data like it is dont in the `res = hid_read(handle, buf, 65);` line. If there's data in the mBots buffer, the first byte of the received block tells you how many bytes of data in the blocj are valid. 
+
+The following bytes are the payload data.
+
+_I don't have an idea on how the mBot's buffer (or is it the library's?) works yet. If I have received data, I always got a single complete line, terminated by a linefeed (0x0a) character..._
 
 ### Notes
 * The wireless serial module is (probably) disabled while you are using a serial monitor with a USB cable connected to the mBot. So you have to think of alternatives to show you what's happening. Try the LEDs or the buzzer, be creative! :-)
