@@ -44,3 +44,17 @@ _I don't have an idea on how the mBot's buffer (or is it the library's?) works y
 ### Notes
 * The wireless serial module is (probably) disabled while you are using a serial monitor with a USB cable connected to the mBot. So you have to think of alternatives to show you what's happening. Try the LEDs or the buzzer, be creative! :-)
 * The sample program may have to be started with sudo, unless your [udev](https://en.wikipedia.org/wiki/Udev) is configured otherwise
+
+## Configure udev to allow access without sudo
+
+I found the solution in principle at [http://reactivated.net/writing_udev_rules.html](http://reactivated.net/writing_udev_rules.html)
+
+The device belongs to the "hidraw" subsystem of udev. Since we also know the vendor- and device-id we can create a rule for udev to allow access to the device for everyone:
+
+ * sudoedit /etc/udev/rules.d/50-Makeblock2.4G.rules
+ * Type in the line `SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0416", ATTRS{idProduct}=="ffff", MODE:="0666"`
+ * Save it and reboot.
+
+### Notes
+ * The filename (50-Makeblock2.4G.rules) must end with ".rules". The "50-" at the start allows you to set the order in which the rules files are read in (which is probably irrelevant in this case, but may be in others). The rest of the filename has no technical relevance, choose it so you know what this file is about.
+ * With this udev rule everyone can read and write the device. This is probably not the best solution from a security point of view. Try to make it better!
