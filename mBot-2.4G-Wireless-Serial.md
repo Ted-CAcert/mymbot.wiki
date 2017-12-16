@@ -43,7 +43,9 @@ _I don't have an idea on how the mBot's buffer (or is it the library's?) works y
 
 ### Notes
 * The wireless serial module is (probably) disabled while you are using a serial monitor with a USB cable connected to the mBot. So you have to think of alternatives to show you what's happening. Try the LEDs or the buzzer, be creative! :-)
-* The sample program may have to be started with sudo, unless your [udev](https://en.wikipedia.org/wiki/Udev) is configured otherwise
+* The sample program may have to be started with sudo, unless your [udev](https://en.wikipedia.org/wiki/Udev) is configured otherwise, see below
+* It seems like the mBot side of the interface only sends data to the computer after the mBot has sent a linefeed on its serial. Probably it will also send data when its internal buffer is full, but I have not checked this.
+* The mBot's serial interface speed of 115200 is faster than the RF transmission. So, if sending bigger blocks of data, make sure to put in some delay statements, to avoid loosing data because of buffer overflows.
 
 ## Configure udev to allow access without sudo
 
