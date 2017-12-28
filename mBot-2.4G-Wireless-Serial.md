@@ -28,14 +28,14 @@ The lines sending and reading a feature report do nothing really useful, probabl
 
 The real interesting part starts with calling the `hid_write` function. To write useful data to the mBot the block passed to `hid_write` has to start with a 0x00 byte followed by a byte specifying the number of payload bytes to be transferred.
 
-So, if you want to send the three characters "ABC" to the mBots serial interface, the call should look something like this:
+So, if you want to send the three characters "ABC" to the mBots serial interface, this code should do the job:
 
 `unsigned char buf = { 0x00, 0x03, 0x41, 0x42, 0x43 };`
 `res = hid_write(handle, buf, 5);`
 
 ### Reading data
 
-The most simple was to receive data sent by the mBot is to poll for data like it is dont in the `res = hid_read(handle, buf, 65);` line. If there's data in the mBots buffer, the first byte of the received block tells you how many bytes of data in the blocj are valid. 
+The most simple was to receive data sent by the mBot is to poll for data like it is done in the `res = hid_read(handle, buf, 65);` line. If there's data in the mBots buffer, the first byte of the received block tells you how many bytes of data in the block are valid. 
 
 The following bytes are the payload data.
 
