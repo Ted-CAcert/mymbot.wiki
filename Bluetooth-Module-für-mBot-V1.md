@@ -1,4 +1,4 @@
-# Bluetooth Module für mBot V1
+# mBot Bluetooth Module V1
 This page describes the communication module used to remote control the mBot via a Bluetooth enabled smartphone, similar to the [mBot-2.4G-Wireless-Serial](mBot-2.4G-Wireless-Serial), which does the same using RF instead of Bluetooth. 
 
 The Module uses the BLE (Bluetooth Low Energy) protocol to communicate, which is included in the Bluetooth V4.0 specification. 
@@ -17,7 +17,7 @@ Discovery with `sudo hcitool lescan` worked as described there, the devicename r
 
 ### Primary Services
 
-The `primary` command returns this services:
+After connecting the device as described at the [RPi Bluetooth LE page](https://elinux.org/RPi_Bluetooth_LE), the `primary` command of the gatttool (note the three "t"!) returns this services:
 
  * attr handle: 0x0001, end grp handle: 0x0007 uuid: 00001800-0000-1000-8000-00805f9b34fb
  * attr handle: 0x0008, end grp handle: 0x000b uuid: 00001801-0000-1000-8000-00805f9b34fb
@@ -35,3 +35,15 @@ The `characteristics` command returns this characteristics:
  * handle: 0x000d, char properties: 0x10, char value handle: 0x000e, uuid: 0000ffe2-0000-1000-8000-00805f9b34fb
  * handle: 0x0010, char properties: 0x04, char value handle: 0x0011, uuid: 0000ffe3-0000-1000-8000-00805f9b34fb
  * handle: 0x0014, char properties: 0x06, char value handle: 0x0015, uuid: 0000ffe5-0000-1000-8000-00805f9b34fb
+
+Readable characteristics:
+
+ * --handle=0x0003: "Makeblock_LE" [Device Name characteristic](https://www.bluetooth.com/specifications/gatt/viewer?attributeXmlFile=org.bluetooth.characteristic.gap.device_name.xml)
+ * --handle=0x0005: 00 00
+ * --handle=0x0007: 50 00 a0 00 00 00 e8 03
+ * --handle=0x000b: 00 00
+ * --handle=0x000e: "Hello\r\n"
+ * --handle=0x000f: 00 00
+ * --handle=0x0015: 02
+
+ 
