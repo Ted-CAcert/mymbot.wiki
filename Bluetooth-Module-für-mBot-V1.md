@@ -38,12 +38,16 @@ The `characteristics` command returns this characteristics:
 
 Readable characteristics:
 
- * --handle=0x0003: "Makeblock_LE" [Device Name characteristic](https://www.bluetooth.com/specifications/gatt/viewer?attributeXmlFile=org.bluetooth.characteristic.gap.device_name.xml)
- * --handle=0x0005: 00 00
- * --handle=0x0007: 50 00 a0 00 00 00 e8 03
+ * --handle=0x0003: "Makeblock_LE", this is the [Device Name characteristic](https://www.bluetooth.com/specifications/gatt/viewer?attributeXmlFile=org.bluetooth.characteristic.gap.device_name.xml) as specified in the 
+ * --handle=0x0005: 00 00, [Appearance characteristic](https://www.bluetooth.com/specifications/gatt/viewer?attributeXmlFile=org.bluetooth.characteristic.gap.appearance.xml), value 00 00 is "unknown appearance"
+ * --handle=0x0007: 50 00 a0 00 00 00 e8 03 [Peripheral Preferred Connection Parameters characteristic](https://www.bluetooth.com/specifications/gatt/viewer?attributeXmlFile=org.bluetooth.characteristic.gap.peripheral_preferred_connection_parameters.xml), value is:
+  * Minimum Connection Interval: 100 ms
+  * Maximum Connection Interval: 200 ms
+  * Slave Latency: 0
+  * Connection Supervision Timeout Multiplier: 1000
  * --handle=0x000b: 00 00
  * --handle=0x000e: "Hello\r\n"
- * --handle=0x000f: 00 00
+ * --handle=0x000f: 00 00, has same UUID as --handle=0x000b
  * --handle=0x0015: 02
 
  
